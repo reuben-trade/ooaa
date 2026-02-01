@@ -75,7 +75,7 @@ class WorkerPool:
 
         # Create futures for each task
         loop = asyncio.get_event_loop()
-        futures: dict[asyncio.Future, Task] = {}
+        futures: list[asyncio.Future] = []
 
         for task in tasks[:workers_needed]:
             worker = await self._create_worker(task)
@@ -87,27 +87,33 @@ class WorkerPool:
                 )
                 continue
 
-            # Submit to thread pool
+            # Submit to thread pool - return (task, result) tuple to avoid lookup issues
+            # with asyncio.as_completed() which returns new coroutine wrappers
+            def execute_and_wrap(w, t):
+                try:
+                    result = asyncio.run(self._execute_task(w, t))
+                    return (t, result, None)
+                except Exception as e:
+                    return (t, None, e)
+
             future = loop.run_in_executor(
                 self._executor,
-                lambda w=worker, t=task: asyncio.run(self._execute_task(w, t)),
+                lambda w=worker, t=task: execute_and_wrap(w, t),
             )
-            futures[future] = task
+            futures.append(future)
 
         # Yield results as they complete
-        for future in asyncio.as_completed(futures.keys()):
-            task = futures[future]
-            try:
-                result = await future
-            except Exception as e:
+        for future in asyncio.as_completed(futures):
+            task, result, error = await future
+            if error is not None:
                 logger.error(
                     "Worker execution failed",
                     task_id=task.id,
-                    error=str(e),
+                    error=str(error),
                 )
                 result = TaskResult(
                     status=TaskStatus.FAILED,
-                    error=str(e),
+                    error=str(error),
                 )
 
             # Cleanup worker
