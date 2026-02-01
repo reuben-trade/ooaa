@@ -1,0 +1,70 @@
+# High-risk file patterns for the Sentry system
+# These patterns trigger confirmation prompts before changes are applied
+
+# Critical: Always require human confirmation
+critical:
+  # Database schemas and migrations
+  - "schema\\.prisma$"
+  - "migrations/.*\\.sql$"
+  - "init_db\\.sql$"
+  - "\\balembic/.*\\.py$"
+
+  # Environment and secrets
+  - "\\.env.*$"
+  - "credentials\\.json$"
+  - "secrets\\.ya?ml$"
+  - "\\.pem$"
+  - "\\.key$"
+
+  # Authentication/Authorization
+  - "auth.*\\.py$"
+  - "permissions.*\\.py$"
+  - "security.*\\.py$"
+
+# High: Require confirmation if auto_pause_on_risk is enabled
+high:
+  # Package management
+  - "package\\.json$"
+  - "package-lock\\.json$"
+  - "requirements\\.txt$"
+  - "Pipfile(\\.lock)?$"
+  - "pyproject\\.toml$"
+  - "poetry\\.lock$"
+
+  # Container/Infrastructure
+  - "Dockerfile$"
+  - "docker-compose\\.ya?ml$"
+  - "\\.dockerignore$"
+  - "kubernetes/.*\\.ya?ml$"
+  - "helm/.*\\.ya?ml$"
+  - "terraform/.*\\.tf$"
+
+  # CI/CD
+  - "\\.github/workflows/.*\\.ya?ml$"
+  - "\\.gitlab-ci\\.yml$"
+  - "Jenkinsfile$"
+  - "\\.circleci/.*$"
+
+  # Configuration
+  - "nginx\\.conf$"
+  - "apache.*\\.conf$"
+  - "supervisord\\.conf$"
+
+  # Build configuration
+  - "webpack\\.config\\.js$"
+  - "vite\\.config\\.(js|ts)$"
+  - "rollup\\.config\\.js$"
+  - "tsconfig\\.json$"
+
+# Medium: Log but don't pause (informational)
+medium:
+  # Test configuration
+  - "jest\\.config\\.js$"
+  - "pytest\\.ini$"
+  - "\\.coveragerc$"
+
+  # Linting/Formatting
+  - "\\.eslintrc.*$"
+  - "\\.prettierrc.*$"
+  - "ruff\\.toml$"
+  - "\\.flake8$"

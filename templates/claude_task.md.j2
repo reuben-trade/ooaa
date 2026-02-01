@@ -1,0 +1,62 @@
+# Task: {{ task.title }}
+
+## Instructions
+
+{{ task.description }}
+
+## Your Prompt
+
+{{ task.prompt }}
+
+{% if task.target_files %}
+## Target Files
+
+Focus your work on these files:
+{% for file in task.target_files %}
+- {{ file }}
+{% endfor %}
+{% endif %}
+
+{% if recent_changes %}
+## Recent Changes (Context)
+
+Other tasks have made these recent changes:
+{% for change in recent_changes %}
+- {{ change.file_path }} ({{ change.change_type }} by task {{ change.task_id }})
+{% endfor %}
+{% endif %}
+
+{% if schema_changes %}
+## Schema Changes (IMPORTANT)
+
+The following schema changes have been made:
+{% for change in schema_changes %}
+- {{ change.files | join(', ') }} (task {{ change.task_id }})
+{% endfor %}
+
+Make sure your code is compatible with these schema changes.
+{% endif %}
+
+{% if warnings %}
+## Warnings
+
+{% for warning in warnings %}
+- {{ warning }}
+{% endfor %}
+{% endif %}
+
+## Completion Checklist
+
+When you have completed the task:
+
+1. [ ] Stage your changes with `git add <files>`
+2. [ ] Commit with a descriptive message: `git commit -m "feat: <description>"`
+3. [ ] Verify the changes work as expected
+4. [ ] Exit
+
+## Constraints
+
+- Focus ONLY on this task. Do not modify unrelated files.
+- Follow the existing code style and patterns in the repository.
+- If you encounter issues that block completion, document them and exit.
+- Do not make changes to package.json, requirements.txt, or other dependency files unless explicitly required.
