@@ -8,87 +8,87 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
 - [x] Create directory structure
 - [x] Create pyproject.toml with dependencies
 - [x] Create __init__.py files
-- [ ] Set up basic logging configuration
+- [x] Set up basic logging configuration
 
 ### 1.2 State Management [P]
-- [ ] Define Pydantic models in `src/state/schema.py`
+- [x] Define Pydantic models in `src/state/schema.py`
   - GlobalState, Task, TaskResult, ProjectPlan, Milestone
   - RiskEvent, SchemaChange, WorkerStatus
-- [ ] Implement StateManager in `src/state/manager.py`
+- [x] Implement StateManager in `src/state/manager.py`
   - File locking with filelock
   - Atomic read/write operations
   - In-memory cache with disk sync
 
 ### 1.3 Git Worktree Manager [P]
-- [ ] Implement WorktreeManager in `src/worker/worktree.py`
+- [x] Implement WorktreeManager in `src/worker/worktree.py`
   - Create worktree for task
   - Inject .claude.task.md context file
   - Get diff from worktree
   - Cleanup worktree after completion
 
 ### 1.4 Configuration [P]
-- [ ] Implement Settings in `config/settings.py`
+- [x] Implement Settings in `config/settings.py`
   - Environment variable loading
   - Default values
   - Validation
-- [ ] Create high_risk_files.yaml patterns
+- [x] Create high_risk_files.yaml patterns
 
 ---
 
 ## Phase 2: Worker Execution
 
 ### 2.1 Claude Code Executor [S] (depends on 1.2, 1.3)
-- [ ] Implement ClaudeWorker in `src/worker/executor.py`
+- [x] Implement ClaudeWorker in `src/worker/executor.py`
   - pexpect spawn with PTY
   - Output streaming and parsing
   - Timeout handling
   - Error capture and reporting
 
 ### 2.2 Worker Pool [S] (depends on 2.1)
-- [ ] Implement WorkerPool in `src/worker/pool.py`
+- [x] Implement WorkerPool in `src/worker/pool.py`
   - Dynamic worker scaling (1 to max_workers)
   - ThreadPoolExecutor integration
   - Task submission and result collection
   - Pause/resume all workers
 
 ### 2.3 Context Injection [P]
-- [ ] Create claude_task.md.j2 template
+- [x] Create claude_task.md.j2 template
 - [ ] Implement context builder in `src/state/context.py`
   - Include recent file changes
   - Include relevant schema changes
   - Include task-specific instructions
 
 ### 2.4 Output Parsing [P]
-- [ ] Parse Claude Code stream-json output
-- [ ] Extract file changes, commits, errors
-- [ ] Build TaskResult from output
+- [x] Parse Claude Code stream-json output
+- [x] Extract file changes, commits, errors
+- [x] Build TaskResult from output
 
 ---
 
 ## Phase 3: Orchestrator Brain
 
 ### 3.1 Gemini Integration [P]
-- [ ] Implement OrchestratorBrain in `src/orchestrator/brain.py`
+- [x] Implement OrchestratorBrain in `src/orchestrator/brain.py`
   - Google GenAI SDK setup
   - Conversation history management
   - Structured output parsing
 
 ### 3.2 System Prompts [P]
-- [ ] Create system_prompt.md.j2 template
-- [ ] Define prompts in `src/orchestrator/prompts.py`
+- [x] Create system_prompt.md.j2 template
+- [x] Define prompts in `src/orchestrator/prompts.py`
   - Project planning prompt
   - Task decomposition prompt
   - Risk handling prompt
 
 ### 3.3 Task Decomposition [S] (depends on 3.1, 3.2)
-- [ ] Implement Planner in `src/orchestrator/planner.py`
+- [x] Implement Planner in `src/orchestrator/planner.py`
   - Convert goals to milestones
   - Convert milestones to tasks
   - Identify dependencies
   - Determine parallelization
 
 ### 3.4 Task Queue [P]
-- [ ] Implement TaskQueue in `src/tasks/queue.py`
+- [x] Implement TaskQueue in `src/tasks/queue.py`
   - Priority queue with dependencies
   - Ready task identification
   - Dependency resolution on completion
@@ -149,7 +149,7 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
 ## Phase 6: User Interface
 
 ### 6.1 Interactive CLI [P]
-- [ ] Implement InteractiveCLI in `src/ui/interactive.py`
+- [x] Implement InteractiveCLI in `src/ui/interactive.py`
   - Command parsing
   - Help system
   - Input handling during async operations
@@ -197,7 +197,7 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
 ## Phase 8: Main Loop & Integration
 
 ### 8.1 Main Entry Point [S] (depends on all above)
-- [ ] Implement main.py
+- [x] Implement main.py
   - Settings loading
   - Component initialization
   - Signal handling
