@@ -156,6 +156,38 @@ class FileChange(BaseModel):
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
 
+class PRState(str, Enum):
+    """State of a pull request."""
+
+    OPEN = "open"
+    CLOSED = "closed"
+    MERGED = "merged"
+
+
+class TrackedPR(BaseModel):
+    """A pull request being tracked by the orchestrator."""
+
+    number: int = Field(description="GitHub PR number")
+    title: str
+    url: str
+    state: PRState = PRState.OPEN
+    head_branch: str
+    base_branch: str
+
+    # Association with tasks
+    task_ids: list[str] = Field(default_factory=list)
+    milestone_id: Optional[str] = None
+
+    # Comment tracking
+    last_seen_comment_id: Optional[int] = None
+    pending_review_comments: int = 0
+
+    # Timestamps
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    merged_at: Optional[datetime] = None
+
+
 class Worker(BaseModel):
     """State of a worker instance."""
 
@@ -214,6 +246,10 @@ class GlobalState(BaseModel):
 
     # Context for workers
     shared_context: dict = Field(default_factory=dict)
+
+    # PR tracking
+    tracked_prs: dict[int, TrackedPR] = Field(default_factory=dict)
+    active_pr_number: Optional[int] = None
 
     # Timestamps
     created_at: datetime = Field(default_factory=datetime.utcnow)
