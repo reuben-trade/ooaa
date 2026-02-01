@@ -98,28 +98,28 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
 ## Phase 4: Sentry (Review Loop)
 
 ### 4.1 Risk Detection [P]
-- [ ] Implement RiskDetector in `src/sentry/risk_detector.py`
+- [x] Implement RiskDetector in `src/sentry/risk_detector.py`
   - Pattern matching against high_risk_files.yaml
   - Risk level classification (high, critical)
 
 ### 4.2 Diff Analysis [S] (depends on 4.1)
-- [ ] Implement SentryReviewer in `src/sentry/reviewer.py`
+- [x] Implement SentryReviewer in `src/sentry/reviewer.py`
   - Parse git diff output
   - Extract changed files
   - Detect risk events
   - Trigger confirmation workflow
 
 ### 4.3 State Synchronization [S] (depends on 1.2)
-- [ ] Implement StateSynchronizer in `src/sentry/sync.py`
+- [x] Implement StateSynchronizer in `src/sentry/sync.py`
   - Update state after task completion
   - Record file changes for context
   - Mark schema changes
   - Prepare context for next tasks
 
 ### 4.4 Confirmation Workflow [P]
-- [ ] Define confirmation types
-- [ ] Implement pause/resume on confirmation
-- [ ] Store confirmation decisions in state
+- [x] Define confirmation types
+- [x] Implement pause/resume on confirmation
+- [x] Store confirmation decisions in state
 
 ---
 
