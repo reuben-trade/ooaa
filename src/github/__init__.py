@@ -14,16 +14,31 @@ from src.github.pr_manager import (
     PRReview,
     PullRequest,
 )
+from src.github.reviewer import (
+    CommentType,
+    FixResult,
+    FixTask,
+    ParsedComment,
+    ReviewResponder,
+)
 
 __all__ = [
+    # PR Manager
     "PRManager",
     "PullRequest",
     "PRComment",
     "PRReview",
     "PRError",
     "GHCLINotFoundError",
+    # Comment Poller
     "CommentPoller",
     "NewComment",
     "NewReview",
     "NewActivity",
+    # Review Responder
+    "ReviewResponder",
+    "ParsedComment",
+    "FixTask",
+    "FixResult",
+    "CommentType",
 ]
