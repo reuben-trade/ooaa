@@ -132,7 +132,7 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
   - List PR comments
 
 ### 5.2 Comment Polling [S] (depends on 5.1)
-- [ ] Implement CommentPoller in `src/github/comment_poller.py`
+- [x] Implement CommentPoller in `src/github/comment_poller.py`
   - Poll interval configuration
   - Track seen comments
   - Yield new comments
