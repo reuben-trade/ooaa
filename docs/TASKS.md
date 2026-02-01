@@ -53,7 +53,7 @@ Tasks are organized by phase. Within each phase, tasks marked with `[P]` can run
 
 ### 2.3 Context Injection [P]
 - [x] Create claude_task.md.j2 template
-- [ ] Implement context builder in `src/state/context.py`
+- [x] Implement context builder in `src/state/context.py`
   - Include recent file changes
   - Include relevant schema changes
   - Include task-specific instructions

@@ -51,8 +51,8 @@ logs/
 .env
 .env.local
 
-# Project specific
-state/
+# Project specific - runtime state (not src/state/ module)
+/state/
 global_state.json
 *.lock
 !uv.lock
